@@ -1,0 +1,37 @@
+version: '3.8'
+services:
+  apache:
+    image: tomsik68/xampp:latest
+    container_name: xampp-apache-todolist
+    ports:
+      - "8080:80"  # Apache runs on http://localhost:8080
+    volumes:
+      - .:/www
+    restart: always
+
+  mysql:
+    image: mysql:8
+    container_name: xampp-mysql-todolist
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: social-todolist
+      MYSQL_USER: social-todolist
+      MYSQL_PASSWORD: secret
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: phpmyadmin-todolist
+    restart: always
+    environment:
+      PMA_HOST: mysql
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "8081:80"
+
+volumes:
+  mysql_data:
